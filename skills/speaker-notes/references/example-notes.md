@@ -10,11 +10,13 @@ What to notice in Part 1:
 
 What to notice in Part 2:
 
-- The first paragraph is the conclusion with its numbers. There is no setup before it.
-- The second paragraph points at the slide ("the three blue rows", "the two rows above them", "the last row") and does not read the table out.
-- Then three numbered points of understanding: where the advertised number really comes from; a first explanation that turned out wrong, and the run that showed it; a comparison the table does not make by itself (the settings cost almost as much as the compression). These carry the depth of the work.
-- Then the verdict with the rule behind it, one caution, and a bridge to the next slide.
-- It is 359 words, under three minutes. No symbol that cannot be said: the slide's "≈ Opus 4.6" becomes "about equal to Opus 4.6".
+- The first sentence is the conclusion. There is no setup before it.
+- The second paragraph points at the slide ("the blue rows") and says the four numbers that carry the conclusion. It does not read the table out.
+- Then two points of understanding, each opened the way people talk: a question the listener has ("Why these three exams?") and a plain lead-in ("One thing we got wrong at first."). The first says where the advertised number really comes from. The second is a first explanation that turned out wrong, and the run that showed it.
+- A third finding, that Linger's settings cost almost as much as the compression itself, is left out. It is in Part 1 under "关于回复上限，我们学到了什么" and under the numbers, ready for a question. A minute holds two points; a third would have meant squeezing all three.
+- The rule behind the verdict is also left to Part 1. The limits take one line, the bridge two words.
+- It is spoken English: "doesn't", "it's", "reran", "blamed", and no "however" or "therefore".
+- It is 162 words, a little over a minute. No symbol that cannot be said: the slide's "≈ Opus 4.6" becomes "about equal to Opus 4.6".
 
 ---
 ## Slide 1: Reasoning and coding exams
@@ -94,16 +96,14 @@ What to notice in Part 2:
 
 ### Part 2. Script (English, read aloud)
 
-The claim "about equal to Opus 4.6" does not hold up in our test. On the three exams behind the claim, the 2-bit model scores 85.7 to 88.0 with its default settings. With the settings that Linger gives it, it scores 82.3. The claim rests on 89.2.
+Short version: the claim "about equal to Opus 4.6" doesn't hold up when we test it ourselves.
 
-You can see this in the three blue rows. They are our runs: 403 questions on our own RTX 4090, with the engine that Linger uses. The two rows above them were reported by the person who made the 2-bit file. The last row is Opus 4.6 from public reports. We did not run it. On the science questions and on coding, all three of our runs are below its range.
+The blue rows are our runs, on our own 4090, with the same engine Linger uses. With the model's default settings we get 85.7 to 88.0. With Linger's own settings we get 82.3. The claim needs 89.2.
 
-Now, what we understand. First, where the claim comes from. Nobody measured the advertised 58.8. It is the original model's score, 60.0, times 0.957. And 0.957 is the ratio of the first two rows: 89.16 divided by 93.12. So the whole claim stands on these three exams. That is why we repeated exactly these.
+Why these three exams? Because the advertised 58.8 was never measured. It's the original model's score, scaled by the ratio of the top two rows. So if these three exams don't hold, the claim doesn't either.
 
-Second, why we are lower. Our first answer was wrong, and that is the most useful thing we learned. The engine stops the model's thinking at three quarters of the output cap. With our first cap this happened on 95 questions, and only about half of those were right. So we blamed the cap. Then we doubled the cap and ran all 403 questions again. We gained 3 questions. The questions that get cut are the hard ones, which the model cannot solve anyway. Being cut is a symptom, not the cause.
+One thing we got wrong at first. The engine cuts off thinking at three quarters of the output cap. The questions that got cut were mostly wrong, so we blamed the cap. Then we doubled it and reran everything. We gained 3 questions out of 403. The cut questions are just the hard ones.
 
-Third, the settings cost almost as much as the compression. Linger gives this model low thinking and a small cap. That loses 14 questions. The compression itself loses 17, by the reported numbers. What the settings buy is time: about 9 hours instead of almost 20.
+Two caveats: every exam was run once, and the Opus row is public numbers, not ours.
 
-We wrote the rule for "about equal" before the first run. By that rule, the two default runs are inconclusive, and Linger's own settings do not hold. One caution: each exam was run once, and the Opus row is not ours.
-
-The next slide is the second benchmark: memory.
+Next, memory.

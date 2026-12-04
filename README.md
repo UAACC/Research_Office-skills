@@ -35,7 +35,7 @@ Two rules hold in every style: the title states the conclusion, and text sits on
 Every slide gets two parts, in this order:
 
 1. **Background and facts**, in the user's own language, not read aloud: what every term on the slide means, the numbers behind the table, how they were obtained, limits, likely questions, sources.
-2. **Script**, always in English, written to be read aloud word for word. It states the conclusion first, points at the slide briefly, and then spends most of its time on what we understand: where a claimed number comes from, why the result is what it is, what we first believed and corrected. The aim is to show the depth of the work. Two to three minutes per slide.
+2. **Script**, always in English, written to be read aloud word for word. About a minute per slide, in spoken English: contractions, everyday words, short sentences. It states the conclusion first, points at the slide briefly, and then gives the one or two things we understand that matter most: where a claimed number comes from, why the result is what it is, what we first believed and corrected. The aim is to show the depth of the work by which points are chosen; the rest stays in the first part, ready for questions.
 
 The notes are a separate Markdown file; the `.pptx` carries no notes, so it can be sent to anyone. A complete example is in [`example-notes.md`](skills/speaker-notes/references/example-notes.md).
 

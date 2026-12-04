@@ -1,6 +1,6 @@
 """check_notes: check a speaker-notes file against its deck.
 
-    python check_notes.py notes.md deck.pptx [--allow-notes] [--wpm 130] [--max-minutes 3]
+    python check_notes.py notes.md deck.pptx [--allow-notes] [--wpm 130] [--max-minutes 1.5]
     python check_notes.py --slides deck.pptx      print what is written on each slide (read it before writing notes)
 
 The notes file has one "## Slide N: ..." section per slide, and in each section a
@@ -10,8 +10,10 @@ and a "### Part 2. ..." block (the script, in English, read aloud). See referenc
 What it reports:
   structure   a slide without a section, a section without Part 1 or Part 2, a quoted title that differs from the slide
   script      text that is not English, Markdown that cannot be read aloud, symbols and abbreviations that are
-              hard to say, sentences over 25 words, a script longer than --max-minutes, more than 16 different
-              numbers; the word count and the speaking time of each slide
+              hard to say, written-style words ("however", "therefore") and uncontracted forms ("does not"),
+              sentences over 25 words, a script longer than --max-minutes, more than 12 different numbers;
+              the word count and the speaking time of each slide. The default is a script of about one
+              minute per slide (130 to 170 words); the warning comes at a minute and a half.
   numbers     numbers in the script that are neither on the slide nor in Part 1 (after rounding).
               This catches a mistyped number. It does not prove that a number is right or is used for the
               right thing: any number that appears anywhere in Part 1 counts as backed. Whole numbers up to
@@ -31,6 +33,13 @@ NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 HARD = {"≈": "say 'about equal to'", "→": "say 'to' or 'becomes'", "±": "say 'plus or minus'", "×": "say 'times'",
         "÷": "say 'divided by'", "≤": "say 'at most'", "≥": "say 'at least'", "e.g.": "say 'for example'",
         "i.e.": "say 'that is'", "vs.": "say 'against'", "etc.": "name the items"}
+# words that belong to a written report; the script is spoken
+WRITTEN = {"however": "but", "therefore": "so", "thus": "so", "hence": "so", "furthermore": "also", "moreover": "also",
+           "in addition": "also", "additionally": "also", "approximately": "about", "utilize": "use", "utilizes": "uses",
+           "in order to": "to", "prior to": "before", "subsequently": "then", "regarding": "about",
+           "with respect to": "about", "demonstrate": "show", "demonstrates": "shows", "in conclusion": "so",
+           "firstly": "drop it", "secondly": "drop it", "thirdly": "drop it"}
+UNCONTRACTED = re.compile(r"\b(?:(?:do|does|did|is|are|was|were|has|have|had|would|could|should) not|cannot|it is|we are|they are)\b", re.I)
 
 
 def norm(text):
@@ -111,7 +120,7 @@ def main():
         raise SystemExit(__doc__)
     allow_notes = "--allow-notes" in sys.argv
     wpm = int(flag("--wpm", 130))
-    max_min = flag("--max-minutes", 3.0)
+    max_min = flag("--max-minutes", 1.5)
     notes = parse(Path(args[0]).read_text(encoding="utf-8"))
     prs = Presentation(args[1])
     slides = list(prs.slides)
@@ -148,16 +157,24 @@ def main():
         long = [s.strip() for s in re.split(r"(?<=[.!?])\s+", script.replace("\n", " ")) if len(s.split()) > 25]
         for s in long[:3]:
             warn.append(f"slide {i}: a sentence of {len(s.split())} words is hard to read aloud: {s[:70]}...")
+        low = script.lower()
+        stiff = [f"'{w}' (say '{say}')" for w, say in WRITTEN.items() if re.search(rf"\b{w}\b", low)]
+        if stiff:
+            warn.append(f"slide {i}: written-style words in a spoken script: {', '.join(stiff)}")
+        full = sorted({m.lower() for m in UNCONTRACTED.findall(script)})
+        if len(UNCONTRACTED.findall(script)) >= 2:
+            warn.append(f"slide {i}: {len(UNCONTRACTED.findall(script))} uncontracted forms ({', '.join(full)}); "
+                        "spoken English says doesn't, it's, we're")
         pool = set(numbers(slide_text(slide)) + numbers(sec["part1"]))
         said = {n for n in numbers(script) if "." in n or float(n) > 12}
         loose = sorted({n for n in said if not backed(n, pool)}, key=float)
         if loose:
             warn.append(f"slide {i}: numbers in the script that are neither on the slide nor in Part 1: {', '.join(loose)}")
-        if len(said) > 16:
-            warn.append(f"slide {i}: the script says {len(said)} different numbers; a listener keeps about a dozen")
+        if len(said) > 12:
+            warn.append(f"slide {i}: the script says {len(said)} different numbers; a listener keeps about eight in a minute")
         if words / wpm > max_min:
-            warn.append(f"slide {i}: the script takes about {words / wpm:.1f} min, over the limit of {max_min:g}; "
-                        "cut the pointing at the slide before the understanding")
+            warn.append(f"slide {i}: the script is {words} words; the limit of {max_min:g} min is {int(max_min * wpm)} words; "
+                        "cut a whole point and leave it in Part 1")
         print(f"slide {i}: script {words} words, about {words / wpm:.1f} min at {wpm} words per minute; "
               f"Part 1 {len(sec['part1'])} characters")
     for n in sorted(set(notes) - set(range(1, len(slides) + 1))):
