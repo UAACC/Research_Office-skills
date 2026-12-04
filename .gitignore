@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+~$*.pptx
+*-with-notes.pptx
+*-no-notes.pptx
+# preview.py output: keep the pictures, not the HTML
+preview*/*.html
+*-workspace/
