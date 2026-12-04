@@ -50,8 +50,7 @@ When a bar chart does not start at zero, say so on the slide ("The bars start at
 - A slide with two or three blocks becomes two or three slides: one table or one figure each.
 - Big numbers beside a table (model, budget, datasets) become the takeaway line and one small line under the table.
 - A column of descriptions ("what this exam tests") leaves the slide and goes into the speaker notes.
-- A header cell that needs a footnote mark is written as runs: `["KL to BF16", sup("2"), ("
-per token", {"bold": False, "size": 10.5, "muted": True})]`.
+- A header cell that needs a footnote mark is written as runs, with the second line starting with a newline: `["KL to BF16", sup("2"), ("\nper token", {"bold": False, "size": 10.5, "muted": True})]`.
 - Titles shrink to the conclusion alone, about 55 characters; the condition that followed the semicolon moves into the takeaway.
 
 ## What this style leaves out
