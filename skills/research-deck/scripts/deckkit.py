@@ -41,6 +41,7 @@ from pptx.oxml.ns import qn
 from pptx.util import Inches, Pt
 
 PAGE_W, PAGE_H = 13.333, 7.5
+BAND_H = 0.3            # the red band along the bottom edge of a corporate slide
 NO_STYLE = "{2D5ABB26-0587-4C30-8999-92F81FD0307C}"  # PowerPoint's built-in "No Style, No Grid" table style
 
 
@@ -67,7 +68,7 @@ class Style:
     head_fill: str = ""     # table header row; "" = the panel colour
     head_text: str = ""     # text of the table header row; "" = the label colour
     row_label: str = ""     # first column of a table; "" = the title colour
-    band: str = ""          # fill of the title band across the top (corporate style)
+    band: str = ""          # fill of the slim band along the bottom edge (corporate style)
     bullet: str = "•"
     bullet_color: str = ""  # "" = the colour of the text
     radius: float = 0.06    # corner rounding of panels; 0 = square corners
@@ -85,10 +86,11 @@ ACADEMIC = Style(
     accent="A8460F", panel="ECE6DA", hilite="ECE6DA", line="D9D2C3", rule="A89F8F",
     good="2E7D32", warn="9A6700", bad="B3261E", head_font="Space Grotesk", body_font="Inter", margin=0.89,
 )
-# Cold and old-school: white page, a red band with the title, black and greys, red as the only colour.
+# Cold and old-school: white page, the title in red, a slim red band along the bottom, black and greys,
+# red as the only colour.
 # Square corners, Arial, a dark table header. Red marks the one thing to look at; there is no green or amber.
 CORPORATE = Style(
-    name="corporate", bg="FFFFFF", ink="1A1A1A", muted="595959", grey="8C8C8C", title="FFFFFF", label="C7000B",
+    name="corporate", bg="FFFFFF", ink="1A1A1A", muted="595959", grey="8C8C8C", title="C7000B", label="C7000B",
     accent="C7000B", panel="F2F2F2", hilite="F2F2F2", line="BFBFBF", rule="595959",
     good="1A1A1A", warn="1A1A1A", bad="C7000B", head_font="Arial", body_font="Arial", margin=0.5,
     head_fill="404040", head_text="FFFFFF", row_label="1A1A1A", band="C7000B", bullet="■", bullet_color="C7000B",
@@ -440,30 +442,29 @@ class Deck:
         return s
 
     def corporate_slide(self, title_lines, source="", takeaway=None):
-        """Corporate frame: a red band across the top with the title in white, an optional one-line takeaway
-        under it, and a footer with a thin line, the source and the page number.
-        Returns (slide, y) where y is where the body starts; the body ends at 6.85."""
+        """Corporate frame: the title in red on the white page, an optional one-line takeaway under it, the
+        source line in grey, and a slim red band along the bottom edge that carries the page number in white.
+        Returns (slide, y) where y is where the body starts; the body ends at 6.8."""
         st = self.style
         s = self._title_slide()
-        band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, 0, Inches(PAGE_W), Inches(1.0))
-        band.name = "Title band"
+        band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(PAGE_H - BAND_H), Inches(PAGE_W), Inches(BAND_H))
+        band.name = "Bottom band"
         band.fill.solid()
         band.fill.fore_color.rgb = rgb(st.band)
         band.line.fill.background()
         band.shadow.inherit = False
-        s.shapes._spTree.remove(band._element)       # behind the title
+        s.shapes._spTree.remove(band._element)       # behind the page number
         s.shapes._spTree.insert(2, band._element)
         two = len(title_lines) > 1
-        self._set_title(s, 0.16 if two else 0.29, 0.75 if two else 0.45, title_lines, 21 if two else 25)
-        y = 1.22
+        self._set_title(s, 0.22 if two else 0.38, 0.75 if two else 0.45, title_lines, 21 if two else 25)
+        y = 1.08
         if takeaway:
             self.text(s, self.x0, y, self.w, 0.36, [takeaway], size=17, bold=True, name="Takeaway")
             y += 0.56
-        self.arrow(s, self.x0, 6.98, PAGE_W - self.x0, 6.98, color=st.line, pt=0.75, head=False).name = "Footer line"
         if source:
-            self.text(s, self.x0, 7.06, 11.4, 0.28, [source], size=9, color=st.grey, name="Source")
-        self.text(s, PAGE_W - self.x0 - 0.6, 7.06, 0.6, 0.28, [str(len(self.prs.slides))], size=10, color=st.grey,
-                  align="right", name="Page number")
+            self.text(s, self.x0, 6.9, self.w, 0.2, [source], size=9, color=st.grey, name="Source")
+        self.text(s, PAGE_W - self.x0 - 0.6, PAGE_H - BAND_H, 0.6, BAND_H, [str(len(self.prs.slides))], size=10,
+                  color=st.bg, bold=True, align="right", anchor="middle", name="Page number")
         return s, y
 
     def poster_slide(self, kicker, title, thesis, title_size=32):

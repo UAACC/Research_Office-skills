@@ -21,7 +21,7 @@ Use them in that order: slides first, then notes.
 ![academic: self-introduction](skills/research-deck/examples/preview-academic/slide-1.png)
 ![academic: one-paper summary](skills/research-deck/examples/preview-academic/slide-2.png)
 
-**Corporate**: a red band with the conclusion, black and grey, a table or a figure that fills the slide, almost no text. A cold, old-school company look. It is a house design, not any company's official template.
+**Corporate**: the conclusion in red on white, a slim red band along the bottom, black and grey, a table or a figure that fills the slide, almost no text. A cold, old-school company look. It is a house design, not any company's official template.
 
 ![corporate: a table that fills the slide](skills/research-deck/examples/preview-corporate/slide-1.png)
 ![corporate: a figure that fills the slide](skills/research-deck/examples/preview-corporate/slide-2.png)

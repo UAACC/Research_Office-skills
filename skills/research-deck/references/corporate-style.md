@@ -1,6 +1,6 @@
 # Corporate style
 
-Cold and old-school: a red band with the title, black and grey on white, a table or a figure that fills the slide, almost no text. For an internal company report to people who decide quickly and distrust ornament. `Deck(CORPORATE)` in `scripts/deckkit.py` carries all the tokens below.
+Cold and old-school: the title in red on white, a slim red band along the bottom, black and grey, a table or a figure that fills the slide, almost no text. For an internal company report to people who decide quickly and distrust ornament. `Deck(CORPORATE)` in `scripts/deckkit.py` carries all the tokens below.
 
 This is a house design in that manner. It is not any company's official template and uses no logo. When the user has an official template file, build on that file instead and keep only the content rules from here.
 
@@ -9,11 +9,12 @@ This is a house design in that manner. It is not any company's official template
 | Role | Value |
 |---|---|
 | Page | white `FFFFFF`, 13.333 × 7.5 in, margin 0.50 in left and right |
-| Title band | red `C7000B`, full width, 1.0 in high; title in white |
+| Title | red `C7000B` on the white page, bold; no band or box behind it |
+| Bottom band | red `C7000B`, full width, 0.3 in high, on the bottom edge; the page number in it, white and bold |
 | Body text, row labels | near black `1A1A1A` |
 | Qualifiers | grey `595959` |
-| Source line, page number | grey `8C8C8C` |
-| The one colour (the cell to look at, our bars, caps labels, bullet squares) | red `C7000B` |
+| Source line | grey `8C8C8C` |
+| The one colour (the title, the bottom band, the cell to look at, our bars, caps labels, bullet squares) | red `C7000B` |
 | Table header row | dark grey `404040` with white bold text |
 | Shaded table rows | `F2F2F2` |
 | Lines between rows / between groups of rows | `BFBFBF` 0.75 pt / `595959` 1.25 pt |
@@ -30,12 +31,12 @@ Sizes: title 25 pt on one line (21 pt when it needs two); takeaway 17 pt bold; t
 
 | Element | Rule |
 |---|---|
-| Title, in the band | **The conclusion, short.** About 55 characters fit on one line at 25 pt. "“≈ Opus 4.6” does not hold: 82.3 to 88.0, against 89.2". No full stop. |
-| Takeaway, one line under the band | Optional. One bold sentence that says how to read what follows: what is measured, in which unit, which rows or bars are ours. Not a second conclusion. |
-| Body, y 1.22 or 1.78 to 6.85 | One table or one figure. See the two patterns. |
-| Footer | A thin grey line, the source at the left, the page number at the right. |
+| Title, red, at the top left | **The conclusion, short.** About 55 characters fit on one line at 25 pt. "“≈ Opus 4.6” does not hold: 82.3 to 88.0, against 89.2". No full stop. |
+| Takeaway, one line under the title | Optional. One bold sentence that says how to read what follows: what is measured, in which unit, which rows or bars are ours. Not a second conclusion. |
+| Body, y 1.08 or 1.64 to 6.8 | One table or one figure. See the two patterns. |
+| Footer | The source in small grey type at the left, just above the band; the red band on the bottom edge with the page number at its right end. |
 
-No breadcrumb, no section labels in the band, no logo, no date stamp.
+No breadcrumb, no logo, no date stamp, no text in the band other than the page number. No line under the title: its colour and the white space around it set it apart.
 
 ## The two slide patterns
 

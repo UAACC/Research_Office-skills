@@ -1,6 +1,6 @@
 """Corporate style, two slide patterns, with real numbers from a finished survey.
 
-  1  A table that fills the slide: the conclusion in the red band, one line under it, a dark header row,
+  1  A table that fills the slide: the conclusion in red at the top, one line under it, a dark header row,
      the cells to look at in red. No bullets.
   2  A figure that fills the slide: one bar per run, ours in red, and at most three short points.
 
